@@ -1,0 +1,154 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+
+import { links } from "@/data/ayarnet";
+import { ResilientImage } from "@/components/ayarnet/resilient-image";
+
+const navigation = [
+  { label: "Home", href: links.home },
+  { label: "AYARCLOUD", href: links.ayarCloud },
+  { label: "Contact", href: links.contact },
+] as const;
+
+export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
+  const languageId = useId();
+
+  useEffect(() => {
+    if (!languageOpen) return;
+
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!languageRef.current?.contains(event.target as Node)) {
+        setLanguageOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLanguageOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [languageOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-10">
+        <a href={links.home} aria-label="AyarNet home" className="shrink-0 rounded-md">
+          <ResilientImage
+            asset="logo"
+            alt="AyarNet Internet & Cloud Services"
+            width="1000"
+            height="343"
+            className="h-11 w-auto sm:h-12 lg:h-14"
+          />
+        </a>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
+          {navigation.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <div ref={languageRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={languageOpen}
+              aria-controls={languageId}
+              onClick={() => setLanguageOpen((open) => !open)}
+              className="flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              English
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-4 transition-transform ${languageOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {languageOpen && (
+              <div
+                id={languageId}
+                className="absolute right-0 top-[calc(100%+0.75rem)] w-52 overflow-hidden rounded-2xl border border-border bg-popover p-2 shadow-float"
+              >
+                <a
+                  href="#"
+                  onClick={() => setLanguageOpen(false)}
+                  className="block rounded-xl bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground"
+                >
+                  English
+                </a>
+                <a
+                  href="#"
+                  onClick={() => setLanguageOpen(false)}
+                  className="block rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                >
+                  Myanmar (Burmese)
+                </a>
+              </div>
+            )}
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-secondary md:hidden"
+        >
+          {mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-border bg-background px-5 pb-6 pt-3 shadow-card md:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col">
+            {navigation.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="border-b border-border/70 py-4 text-base font-medium text-foreground transition-colors hover:text-primary"
+              >
+                {item.label}
+              </a>
+            ))}
+            <p className="pb-2 pt-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">English</p>
+            <a href="#" className="rounded-xl bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground">
+              English
+            </a>
+            <a
+              href="#"
+              className="mt-1 rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+            >
+              Myanmar (Burmese)
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
