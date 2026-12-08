@@ -10,20 +10,20 @@ export function PlanCard({ plan }: PlanCardProps) {
   return (
     <article className="plan-card group">
       {plan.name && (
-        <div className="border-b border-border bg-secondary/70 px-7 py-4 text-center font-display text-sm font-semibold text-secondary-foreground">
+        <div className="border-b border-white/8 bg-gradient-to-r from-secondary/40 via-secondary/80 to-secondary/40 px-7 py-4 text-center font-display text-sm font-semibold uppercase tracking-[0.14em] text-secondary-foreground">
           {plan.name}
         </div>
       )}
       <div className="flex flex-1 flex-col px-7 pb-7 pt-8 sm:px-8 sm:pb-8">
         <p className="flex flex-wrap items-end justify-center gap-x-2 text-center font-display">
-          <span className="text-[2.65rem] font-medium leading-none tracking-[-0.055em] text-foreground">{plan.price}</span>
+          <span className="metal-text text-[2.65rem] font-medium leading-none tracking-[-0.04em]">{plan.price}</span>
           <span className="pb-0.5 text-xs font-medium text-muted-foreground">/ Month</span>
         </p>
 
-        <ul className="mt-8 flex-1 space-y-4 border-t border-border pt-7">
+        <ul className="mt-8 flex-1 space-y-4 border-t border-white/8 pt-7">
           {[plan.allowance, ...sharedPlanFeatures].map((feature) => (
             <li key={feature} className="flex items-start gap-3 text-sm leading-5 text-muted-foreground">
-              <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+              <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/30">
                 <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
               </span>
               <span>{feature}</span>

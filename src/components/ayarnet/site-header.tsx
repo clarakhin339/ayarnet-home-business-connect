@@ -46,15 +46,15 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/8 bg-brand-deep/85 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-10">
-        <a href={links.home} aria-label="AyarNet home" className="shrink-0 rounded-md">
+        <a href={links.home} aria-label="AyarNet home" className="shrink-0 rounded-xl">
           <ResilientImage
             asset="logo"
             alt="AyarNet Internet & Cloud Services"
             width="1000"
             height="343"
-            className="h-11 w-auto sm:h-12 lg:h-14"
+            className="h-11 w-auto rounded-lg bg-white/95 object-contain px-2.5 py-1.5 ring-1 ring-white/10 sm:h-12 lg:h-14"
           />
         </a>
 
@@ -63,7 +63,7 @@ export function SiteHeader() {
             <a
               key={item.label}
               href={item.href}
-              className="rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+              className="rounded-md text-sm font-medium text-on-dark-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-brand-deep"
             >
               {item.label}
             </a>
@@ -75,7 +75,7 @@ export function SiteHeader() {
               aria-expanded={languageOpen}
               aria-controls={languageId}
               onClick={() => setLanguageOpen((open) => !open)}
-              className="flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-sm font-medium text-on-dark backdrop-blur-md transition-colors hover:border-primary/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               English
               <ChevronDown
@@ -86,7 +86,7 @@ export function SiteHeader() {
             {languageOpen && (
               <div
                 id={languageId}
-                className="absolute right-0 top-[calc(100%+0.75rem)] w-52 overflow-hidden rounded-2xl border border-border bg-popover p-2 shadow-float"
+                className="absolute right-0 top-[calc(100%+0.75rem)] w-52 overflow-hidden rounded-2xl border border-white/10 bg-popover p-2 shadow-float"
               >
                 <a
                   href="#"
@@ -113,7 +113,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((open) => !open)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-secondary md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-on-dark transition-colors hover:border-primary/50 hover:bg-white/10 md:hidden"
         >
           {mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
         </button>
@@ -123,7 +123,7 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-5 pb-6 pt-3 shadow-card md:hidden"
+          className="border-t border-white/8 bg-brand-deep px-5 pb-6 pt-3 shadow-card md:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col">
             {navigation.map((item) => (
@@ -131,7 +131,7 @@ export function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-border/70 py-4 text-base font-medium text-foreground transition-colors hover:text-primary"
+                className="border-b border-white/8 py-4 text-base font-medium text-foreground transition-colors hover:text-primary"
               >
                 {item.label}
               </a>
