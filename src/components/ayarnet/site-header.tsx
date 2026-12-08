@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 
 import { links } from "@/data/ayarnet";
 import { ResilientImage } from "@/components/ayarnet/resilient-image";
+import { ThemeToggle } from "@/components/ayarnet/theme-toggle";
 
 const navigation = [
   { label: "Home", href: links.home },
@@ -63,11 +64,13 @@ export function SiteHeader() {
             <a
               key={item.label}
               href={item.href}
-              className="rounded-md text-sm font-medium text-on-dark-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-brand-deep"
+              className="rounded-md text-sm font-medium text-on-dark-muted transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-brand-deep"
             >
               {item.label}
             </a>
           ))}
+
+          <ThemeToggle />
 
           <div ref={languageRef} className="relative">
             <button
@@ -75,7 +78,7 @@ export function SiteHeader() {
               aria-expanded={languageOpen}
               aria-controls={languageId}
               onClick={() => setLanguageOpen((open) => !open)}
-              className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-sm font-medium text-on-dark backdrop-blur-md transition-colors hover:border-primary/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-sm font-medium text-on-dark backdrop-blur-md transition-colors hover:border-accent-strong/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               English
               <ChevronDown
@@ -86,7 +89,7 @@ export function SiteHeader() {
             {languageOpen && (
               <div
                 id={languageId}
-                className="absolute right-0 top-[calc(100%+0.75rem)] w-52 overflow-hidden rounded-2xl border border-white/10 bg-popover p-2 shadow-float"
+                className="absolute right-0 top-[calc(100%+0.75rem)] w-52 overflow-hidden rounded-2xl border border-foreground/10 bg-popover p-2 shadow-float"
               >
                 <a
                   href="#"
@@ -113,7 +116,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((open) => !open)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-on-dark transition-colors hover:border-primary/50 hover:bg-white/10 md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-on-dark transition-colors hover:border-accent-strong/50 hover:bg-white/10 md:hidden"
         >
           {mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
         </button>
@@ -131,18 +134,21 @@ export function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-white/8 py-4 text-base font-medium text-foreground transition-colors hover:text-primary"
+                className="border-b border-white/8 py-4 text-base font-medium text-on-dark transition-colors hover:text-accent-strong"
               >
                 {item.label}
               </a>
             ))}
-            <p className="pb-2 pt-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">English</p>
-            <a href="#" className="rounded-xl bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground">
+            <div className="flex items-center justify-between pt-5">
+              <p className="pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-on-dark-muted">English</p>
+              <ThemeToggle />
+            </div>
+            <a href="#" className="rounded-xl bg-white/10 px-4 py-3 text-sm font-medium text-on-dark">
               English
             </a>
             <a
               href="#"
-              className="mt-1 rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+              className="mt-1 rounded-xl px-4 py-3 text-sm text-on-dark-muted transition-colors hover:bg-white/10 hover:text-on-dark"
             >
               Myanmar (Burmese)
             </a>

@@ -52,7 +52,7 @@ function Index() {
 
       <main>
         <section aria-labelledby="hero-title" className="px-3 pb-3 pt-3 sm:px-6 sm:pb-6 lg:px-8">
-          <div className="relative mx-auto min-h-[36rem] max-w-[1600px] overflow-hidden rounded-3xl bg-brand-deep shadow-float ring-1 ring-white/10 sm:min-h-[42rem] sm:rounded-4xl lg:min-h-[45rem]">
+          <div className="chrome-on-dark relative mx-auto min-h-[36rem] max-w-[1600px] overflow-hidden rounded-3xl bg-brand-deep shadow-float ring-1 ring-white/10 sm:min-h-[42rem] sm:rounded-4xl lg:min-h-[45rem]">
             <ResilientImage
               asset="hero"
               alt="AyarNet engineers collaborating on cloud and network infrastructure"
@@ -65,10 +65,10 @@ function Index() {
             <div aria-hidden="true" className="tech-grid absolute inset-0 opacity-75" />
             <div className="relative flex min-h-[36rem] items-end justify-center px-6 pb-24 pt-32 text-center sm:min-h-[42rem] sm:pb-28 lg:min-h-[45rem]">
               <div className="reveal-up">
-                <p className="section-eyebrow flex justify-center">
-                  <span aria-hidden="true" className="h-px w-9 bg-gradient-to-r from-transparent to-primary" />
+                <p className="mb-5 flex items-center justify-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-accent-strong">
+                  <span aria-hidden="true" className="h-px w-9 bg-gradient-to-r from-transparent to-accent-strong" />
                   Internet &amp; Cloud Services · Yangon
-                  <span aria-hidden="true" className="h-px w-9 bg-gradient-to-l from-transparent to-primary" />
+                  <span aria-hidden="true" className="h-px w-9 bg-gradient-to-l from-transparent to-accent-strong" />
                 </p>
                 <h1 id="hero-title" className="metal-text font-display text-[clamp(3.5rem,10vw,8.5rem)] font-semibold leading-none tracking-[-0.04em]">
                   AYARNET
@@ -90,7 +90,7 @@ function Index() {
             <a
               href="#services"
               aria-label="Scroll to services"
-              className="absolute bottom-6 right-6 inline-flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-on-dark backdrop-blur-md transition-all hover:border-primary/60 hover:bg-white/10 hover:text-primary sm:bottom-8 sm:right-8"
+              className="absolute bottom-6 right-6 inline-flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-on-dark backdrop-blur-md transition-all hover:border-accent-strong/60 hover:bg-white/10 hover:text-accent-strong sm:bottom-8 sm:right-8"
             >
               <ArrowDown aria-hidden="true" className="size-5" />
             </a>
@@ -110,7 +110,7 @@ function Index() {
             <div aria-hidden="true" className="services-overlay absolute inset-0" />
             <div aria-hidden="true" className="tech-grid absolute inset-0" />
             <div className="relative mx-auto flex min-h-[25rem] max-w-4xl flex-col items-center justify-center px-6 py-16 text-center sm:px-12 sm:py-20">
-              <span aria-hidden="true" className="mb-7 h-1 w-20 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent" />
+              <span aria-hidden="true" className="mb-7 h-1 w-20 rounded-full bg-gradient-to-r from-transparent via-accent-strong to-transparent" />
               <h2 id="services-title" className="text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-on-dark sm:text-4xl lg:text-5xl">
                 We provide a wide range of Services
               </h2>
@@ -121,7 +121,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="home-internet" aria-labelledby="home-plans-title" className="border-y border-white/5 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <section id="home-internet" aria-labelledby="home-plans-title" className="border-y border-foreground/8 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-7xl">
             <p className="section-eyebrow flex justify-center">Residential</p>
             <h2 id="home-plans-title" className="section-heading text-center">Home Internet Plan</h2>
@@ -145,7 +145,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="coverage" aria-labelledby="coverage-title" className="border-y border-white/5 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <section id="coverage" aria-labelledby="coverage-title" className="border-y border-foreground/8 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-7xl">
             <p className="section-eyebrow flex justify-center">Service Areas</p>
             <h2 id="coverage-title" className="section-heading mx-auto max-w-3xl text-center">
@@ -174,7 +174,7 @@ function Index() {
                 loading="lazy"
                 className="aspect-[1804/716] w-full rounded-2xl object-cover transition-transform duration-500 group-hover:scale-[1.01] sm:rounded-3xl"
               />
-              <span className="absolute bottom-6 right-6 inline-flex size-12 items-center justify-center rounded-full border border-white/15 bg-brand-navy/90 text-on-dark shadow-card backdrop-blur-md transition-colors group-hover:border-primary/50 group-hover:bg-primary group-hover:text-primary-foreground sm:bottom-8 sm:right-8">
+              <span className="absolute bottom-6 right-6 inline-flex size-12 items-center justify-center rounded-full border border-white/15 bg-brand-navy/90 text-on-dark shadow-card backdrop-blur-md transition-colors group-hover:border-accent-strong/50 group-hover:bg-accent-strong group-hover:text-primary-foreground sm:bottom-8 sm:right-8">
                 <ArrowUpRight aria-hidden="true" className="size-5" />
               </span>
             </a>
@@ -191,7 +191,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="package-benefits" aria-labelledby="benefits-title" className="border-y border-white/5 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <section id="package-benefits" aria-labelledby="benefits-title" className="border-y border-foreground/8 bg-brand-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-7xl">
             <p className="section-eyebrow flex justify-center">Every Plan Includes</p>
             <h2 id="benefits-title" className="section-heading text-center">Included in all our packages</h2>
@@ -217,7 +217,7 @@ function Index() {
               <h2 id="contact-cta-title" className="metal-text text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
                 Interested? Give us a call or sign up online.
               </h2>
-              <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-on-dark-muted sm:text-lg sm:leading-8">
+              <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                 This results in fewer hops between you and what you’re looking for online, leading to a more seamless experience.
               </p>
               <a href="tel:+959881729595" className="primary-action mt-9">
@@ -233,7 +233,7 @@ function Index() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-14 md:grid-cols-2 md:gap-10 lg:gap-24">
             <section aria-labelledby="company-title">
-              <h2 id="company-title" className="font-display text-xl font-semibold tracking-[-0.025em] text-foreground">Company</h2>
+              <h2 id="company-title" className="font-display text-xl font-semibold tracking-[-0.025em] text-on-dark">Company</h2>
               <ResilientImage
                 asset="logo"
                 alt="AyarNet Internet & Cloud Services"
@@ -242,19 +242,19 @@ function Index() {
                 loading="lazy"
                 className="mt-7 h-16 w-auto rounded-xl bg-white/95 object-contain p-2 ring-1 ring-white/10"
               />
-              <p className="mt-6 max-w-md text-sm leading-6 text-muted-foreground">
+              <p className="mt-6 max-w-md text-sm leading-6 text-on-dark-muted">
                 Elevate Your Experience with AyarCloud<br />Poduct By AyarNet
               </p>
-              <p className="mt-6 flex max-w-md items-start gap-3 text-sm leading-6 text-muted-foreground">
-                <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <p className="mt-6 flex max-w-md items-start gap-3 text-sm leading-6 text-on-dark-muted">
+                <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-strong" />
                 <span>Room 3008,Level-2,Taw Win Center,Pyay Road,Yangon</span>
               </p>
             </section>
 
             <section aria-labelledby="contact-info-title">
-              <h2 id="contact-info-title" className="font-display text-xl font-semibold tracking-[-0.025em] text-foreground">Contact Info</h2>
-              <p className="mt-7 flex items-center gap-3 text-sm font-medium text-foreground">
-                <Building2 aria-hidden="true" className="size-5 text-primary" />
+              <h2 id="contact-info-title" className="font-display text-xl font-semibold tracking-[-0.025em] text-on-dark">Contact Info</h2>
+              <p className="mt-7 flex items-center gap-3 text-sm font-medium text-on-dark">
+                <Building2 aria-hidden="true" className="size-5 text-accent-strong" />
                 Internet Service Contact
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -262,22 +262,22 @@ function Index() {
                   <a
                     key={number.display}
                     href={number.href}
-                    className="flex items-center gap-3 rounded-xl text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="flex items-center gap-3 rounded-xl text-sm text-on-dark-muted transition-colors hover:text-accent-strong"
                   >
-                    <Phone aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                    <Phone aria-hidden="true" className="size-4 shrink-0 text-accent-strong" />
                     {number.display}
                   </a>
                 ))}
               </div>
-              <a href="mailto:sales@ayarnet.com" className="mt-6 inline-flex items-center gap-3 rounded-xl text-sm text-muted-foreground transition-colors hover:text-primary">
-                <Mail aria-hidden="true" className="size-4 text-primary" />
+              <a href="mailto:sales@ayarnet.com" className="mt-6 inline-flex items-center gap-3 rounded-xl text-sm text-on-dark-muted transition-colors hover:text-accent-strong">
+                <Mail aria-hidden="true" className="size-4 text-accent-strong" />
                 sales@ayarnet.com
               </a>
             </section>
           </div>
 
           <div className="mt-14 border-t border-white/8 pt-7">
-            <p className="text-xs text-muted-foreground">© Copyright AyarNet Co.,LTD.</p>
+            <p className="text-xs text-on-dark-muted">© Copyright AyarNet Co.,LTD.</p>
           </div>
         </div>
       </footer>

@@ -41,6 +41,7 @@
   --color-on-dark-muted: var(--on-dark-muted);
   --color-metal-hi: var(--metal-hi);
   --color-metal-lo: var(--metal-lo);
+  --color-accent-strong: var(--accent-strong);
   --shadow-card: var(--card-shadow);
   --shadow-float: var(--float-shadow);
 }
@@ -76,6 +77,13 @@
   --on-dark-muted: oklch(0.75 0.03 238);
   --metal-hi: oklch(0.94 0.015 230);
   --metal-lo: oklch(0.55 0.04 245);
+  --chrome-1: oklch(0.99 0.005 228);
+  --chrome-2: var(--metal-hi);
+  --chrome-3: var(--metal-lo);
+  --chrome-shadow: rgb(2 6 23 / 0.55);
+  --tile-1: color-mix(in oklab, white 7%, var(--card));
+  --tile-2: color-mix(in oklab, var(--brand-navy) 92%, black);
+  --accent-strong: oklch(0.74 0.115 222);
   --card-shadow:
     0 1px 0 0 color-mix(in oklab, white 5%, transparent) inset,
     0 24px 60px -38px color-mix(in oklab, var(--brand-deep) 90%, black);
@@ -117,6 +125,45 @@
   --ring: oklch(0.74 0.115 222);
 }
 
+.light {
+  color-scheme: light;
+  --background: oklch(0.975 0.01 235);
+  --foreground: oklch(0.25 0.05 250);
+  --card: oklch(0.998 0.002 235);
+  --card-foreground: oklch(0.25 0.05 250);
+  --popover: oklch(0.998 0.002 235);
+  --popover-foreground: oklch(0.25 0.05 250);
+  --primary: oklch(0.55 0.15 238);
+  --primary-foreground: oklch(0.98 0.005 230);
+  --secondary: oklch(0.93 0.025 232);
+  --secondary-foreground: oklch(0.3 0.06 248);
+  --muted: oklch(0.945 0.015 234);
+  --muted-foreground: oklch(0.5 0.035 242);
+  --accent: oklch(0.92 0.03 233);
+  --accent-foreground: oklch(0.28 0.06 248);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 230);
+  --border: oklch(0.88 0.02 242);
+  --input: oklch(0.88 0.02 242);
+  --ring: oklch(0.55 0.15 238);
+  --brand-surface: oklch(0.945 0.02 233);
+  --metal-hi: oklch(0.55 0.045 240);
+  --metal-lo: oklch(0.34 0.05 250);
+  --chrome-1: oklch(0.52 0.05 242);
+  --chrome-2: oklch(0.4 0.055 248);
+  --chrome-3: oklch(0.27 0.06 252);
+  --chrome-shadow: rgb(148 163 184 / 0.45);
+  --tile-1: oklch(1 0 0);
+  --tile-2: oklch(0.9 0.018 236);
+  --card-shadow:
+    0 1px 0 0 color-mix(in oklab, white 70%, transparent) inset,
+    0 20px 50px -34px color-mix(in oklab, var(--foreground) 28%, transparent);
+  --float-shadow:
+    0 1px 0 0 color-mix(in oklab, white 80%, transparent) inset,
+    0 30px 80px -34px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 18px 55px -40px color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -152,13 +199,13 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--brand-deep);
+    background: var(--brand-surface);
   }
 
   ::-webkit-scrollbar-thumb {
     background: color-mix(in oklab, var(--primary) 30%, var(--brand-navy));
     border-radius: 999px;
-    border: 2px solid var(--brand-deep);
+    border: 2px solid var(--brand-surface);
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -186,17 +233,17 @@
 @utility metal-text {
   background-image: linear-gradient(
     178deg,
-    oklch(0.99 0.005 228) 6%,
-    var(--metal-hi) 34%,
-    var(--metal-lo) 52%,
-    oklch(0.88 0.018 231) 68%,
-    var(--metal-lo) 100%
+    var(--chrome-1) 6%,
+    var(--chrome-2) 34%,
+    var(--chrome-3) 52%,
+    var(--chrome-2) 68%,
+    var(--chrome-3) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 6px 28px rgb(2 6 23 / 0.55));
+  filter: drop-shadow(0 6px 28px var(--chrome-shadow));
 }
 
 @utility metal-frame {
@@ -216,7 +263,7 @@
 @utility icon-tile {
   border: 1px solid transparent;
   background:
-    linear-gradient(160deg, color-mix(in oklab, white 7%, var(--card)), color-mix(in oklab, var(--brand-navy) 92%, black)) padding-box,
+    linear-gradient(160deg, var(--tile-1), var(--tile-2)) padding-box,
     linear-gradient(
         160deg,
         color-mix(in oklab, white 26%, transparent),
@@ -267,7 +314,7 @@
 
 @utility primary-action {
   @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-[0.01em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98];
-  color: var(--primary-foreground);
+  color: oklch(0.16 0.045 258);
   background-image: linear-gradient(180deg, oklch(0.87 0.09 220) 0%, var(--primary) 45%, oklch(0.6 0.13 233) 100%);
   box-shadow:
     0 1px 0 0 color-mix(in oklab, white 55%, transparent) inset,
@@ -298,6 +345,13 @@
 
 @utility ghost-action {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-on-dark backdrop-blur-md transition-all duration-200 hover:border-primary/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98];
+}
+
+@utility chrome-on-dark {
+  --chrome-1: oklch(0.99 0.005 228);
+  --chrome-2: oklch(0.94 0.015 230);
+  --chrome-3: oklch(0.55 0.04 245);
+  --chrome-shadow: rgb(2 6 23 / 0.55);
 }
 
 @utility hero-overlay {
