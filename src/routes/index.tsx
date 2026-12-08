@@ -55,9 +55,9 @@ function Index() {
           <div className="relative mx-auto min-h-[36rem] max-w-[1600px] overflow-hidden rounded-3xl bg-brand-deep shadow-float ring-1 ring-white/10 sm:min-h-[42rem] sm:rounded-4xl lg:min-h-[45rem]">
             <ResilientImage
               asset="hero"
-              alt="AyarNet team working together in a bright office"
-              width="1920"
-              height="1078"
+              alt="AyarNet engineers collaborating on cloud and network infrastructure"
+              width="1672"
+              height="941"
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"
             />

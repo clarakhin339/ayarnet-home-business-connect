@@ -1,3 +1,4 @@
+import heroImage from "@/assets/Hero-img.png";
 import availableFallback from "@/assets/ayarnet-available.png.asset.json";
 import mapFallback from "@/assets/ayarnet-coverage-map.jpg.asset.json";
 import progressFallback from "@/assets/ayarnet-in-progress.png.asset.json";
@@ -7,7 +8,7 @@ import heroFallback from "@/assets/ayarnet-office.jpg.asset.json";
 
 export const assets = {
   logo: "https://web.archive.org/web/20260613131307im_/https://www.ayarnet.com/wp-content/uploads/2023/06/cloud-logo-update-last.jpg",
-  hero: "https://web.archive.org/web/20260613131307im_/https://www.ayarnet.com/wp-content/uploads/2023/06/about-bg-img.jpg",
+  hero: heroImage,
   services: "https://web.archive.org/web/20260613131307im_/https://www.ayarnet.com/wp-content/uploads/2023/05/anynet-bg.jpg",
   map: "https://web.archive.org/web/20260613131307im_/https://www.ayarnet.com/wp-content/uploads/2023/06/Map-AyerNet.jpg",
   available: "https://web.archive.org/web/20260613131307im_/https://www.ayarnet.com/wp-content/uploads/2023/06/green-dot.png",
